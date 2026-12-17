@@ -8,7 +8,7 @@ const blogCards=document.querySelectorAll('.blog-card');
 if(blogCards.length){
  Promise.all(Array.from(blogCards).map(async(card,i)=>{
   try{
-   const response=await fetch(url('blog-'+(i+1)+'.txt'));
+   const response=await fetch(url('blog-'+(i+1)+'.txt'),{cache:'no-cache'});
    if(!response.ok)return false;
    const lines=(await response.text()).replace(/\r/g,'').split('\n');
    const title=lines.shift()?.trim(), date=lines.shift()?.trim(), body=lines.join('\n').trim();
@@ -20,7 +20,7 @@ if(blogCards.length){
    for(const para of body.split(/\n\s*\n/)){
     const p=document.createElement('p');p.textContent=para.trim();details.append(p);
    }
-   card.append(details);return true;
+   const existing=card.querySelector('.blog-details');if(existing){details.open=existing.open;existing.replaceWith(details);}else card.append(details);return true;
   }catch{return false}
  })).then(results=>{
   const count=results.filter(Boolean).length;
