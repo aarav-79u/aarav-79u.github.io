@@ -1,7 +1,7 @@
 const menu=document.querySelector('.menu'),nav=document.querySelector('.nav');
 if(menu&&nav){menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open);menu.textContent=open?'Menu':'Close';});nav.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('open');menu.textContent='Menu';});}
 
-// Optional content: upload images or PDFs with the names listed in README.
+// Portfolio content and optional project evidence.
 const base=new URL(document.currentScript?.dataset.root || './', location.href);
 const url=p=>new URL(p,base).href;
 const blogCards=document.querySelectorAll('.blog-card');
@@ -15,7 +15,6 @@ if(blogCards.length){
    if(!body)return false;
    card.querySelector('h2').textContent=title||'Passion Blog '+(i+1);
    card.querySelector('.status').textContent=date||'Fall 2026';
-   const old=card.querySelector('p:last-child');old.remove();
    const details=document.createElement('details');details.className='blog-details';
    const summary=document.createElement('summary');summary.textContent='Read post';details.append(summary);
    for(const para of body.split(/\n\s*\n/)){
